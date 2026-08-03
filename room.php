@@ -286,7 +286,7 @@
                 <li><a href="index.php" class="nav-link">รายชื่อเข้าพัก</a></li>
                 <li><a href="room.php" class="nav-link active">ห้องพัก</a></li>
                 <li><a href="manage_order.php" class="nav-link">จัดการรายการ</a></li>
-                <li><a href="report.php" class="nav-link">รายงาน</a></li>
+                
                 <li><a href="add_order.php" class="nav-link btn-add">+ เพิ่มข้อมูล</a></li>
             </ul>
         </div>
@@ -350,7 +350,7 @@
                 <a href="room.php">ห้องพัก</a>
                 <a href="add_order.php">เพิ่มข้อมูล</a>
                 <a href="manage_order.php">แก้ไขข้อมูล</a>
-                <a href="report.php">รายงาน</a>
+              
             </div>
         </div>
     </footer>

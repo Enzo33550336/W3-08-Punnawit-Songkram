@@ -354,7 +354,7 @@
                 <a href="room.php">ห้องพัก</a>
                 <a href="add_order.php">เพิ่มข้อมูล</a>
                 <a href="manage_order.php">แก้ไขข้อมูล</a>
-                <a href="report.php">รายงาน</a>
+            <a href="edit_order.php">รายงาน</a>
             </div>
         </div>
     </footer>

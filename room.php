@@ -1,145 +1,359 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>ข้อมูลห้องพัก - StayManager</title>
+    <!-- Google Fonts for clean minimalist typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
     <style>
-        /* รีเซ็ตฟอนต์และพื้นหลังภาพรวม */
+        :root {
+            --bg-color: #f7f7f5;
+            --card-bg: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --border-color: #e5e5e0;
+            --accent-color: #2b2b2b;
+            --hover-bg: #f0f0ed;
+            --badge-bg: #f0ede6;
+            --badge-text: #4a4a40;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
-            font-family: 'ChulaCharasNew', 'Sarabun', 'Segoe UI', sans-serif;
-            background-color: #f8fafc;
-            color: #334155;
-            padding: 40px 20px;
-            max-width: 1200px;
+            font-family: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Navbar Minimalist --- */
+        .navbar {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.25rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
             margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        /* ตกแต่งตารางหลัก (และล้างขอบ border=1 เดิมให้ดูแพงขึ้น) */
-        table {
-            width: 100%;
-            border-collapse: collapse !important; /* บังคับลบเส้นซ้ำซ้อน */
-            border: none !important; /* ซ่อนขอบดำแบบเก่า */
-            background-color: #ffffff;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-            margin-bottom: 30px;
-        }
-
-        /* ส่วนหัวของตาราง (ดึงความโดดเด่น) */
-        thead {
-            background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
-            color: #ffffff;
-        }
-
-        th {
-            padding: 16px 20px;
-            font-size: 16px;
+        .brand-logo {
+            font-size: 1.15rem;
             font-weight: 600;
-            text-align: left;
-            letter-spacing: 0.5px;
-            border: none !important;
-        }
-
-        /* ส่วนเนื้อหาข้อมูลในตาราง */
-        td {
-            padding: 16px 20px;
-            border-bottom: 1px solid #e2e8f0 !important;
-            border-left: none !important;
-            border-right: none !important;
-            border-top: none !important;
-            font-size: 15px;
-            color: #475569;
-            vertical-align: middle;
-        }
-
-        /* ไฮไลท์แถวสลับสี (Zebra Striping) ช่วยให้มองง่ายขึ้น */
-        tr:nth-child(even) {
-            background-color: #f1f5f9;
-        }
-
-        /* เอฟเฟกต์ตอนเอาเมาส์ชี้แถว */
-        tr:hover {
-            background-color: #e2e8f0;
-            transition: background-color 0.2s ease;
-        }
-
-        /* ตกแต่งรูปภาพภายในตาราง */
-        td img {
-            object-fit: cover;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            transition: transform 0.2s ease;
-            display: block;
-        }
-
-        /* ซูมรูปภาพเล็กน้อยเมื่อเอาเมาส์ส่อง */
-        td img:hover {
-            transform: scale(1.05);
-        }
-
-        /* ตกแต่งปุ่มลิงก์ "ไปหน้าroom" ด้านล่าง */
-        a[href="room.php"] {
-            display: inline-block;
-            padding: 12px 24px;
-            background-color: #4f46e5;
-            color: #ffffff;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
             text-decoration: none;
-            border-radius: 8px;
-            font-weight: 550;
-            box-shadow: 0 4px 6px rgba(79, 70, 229, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-logo::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--text-primary);
+            border-radius: 50%;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 400;
+            padding: 0.5rem 0.85rem;
+            border-radius: 6px;
             transition: all 0.2s ease;
         }
 
-        a[href="room.php"]:hover {
-            background-color: #4338ca;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(79, 70, 229, 0.3);
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary);
+            background-color: var(--hover-bg);
+        }
+
+        .nav-link.btn-add {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+
+        .nav-link.btn-add:hover {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        /* --- Layout Container --- */
+        .main-container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+            flex: 1;
+        }
+
+        /* --- Page Header --- */
+        .page-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .page-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* --- Table Card Minimalist --- */
+        .table-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background-color: #fafafa;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            padding: 1rem 1.25rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            border: none;
+        }
+
+        td {
+            padding: 1rem 1.25rem;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: background-color 0.15s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #fcfcfb;
+        }
+
+        .room-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .price-text {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* --- Action Links --- */
+        .action-bar {
+            margin-top: 1.5rem;
+        }
+
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.6rem 1.1rem;
+            font-size: 0.875rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .action-link:hover {
+            background-color: var(--hover-bg);
+            border-color: #ccc;
+        }
+
+        /* --- Footer Minimalist --- */
+        .footer {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 1.5rem 2rem;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 768px) {
+            .nav-container, .footer-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .nav-menu {
+                flex-wrap: wrap;
+            }
+            th, td {
+                padding: 0.75rem 0.5rem;
+            }
         }
     </style>
 </head>
-</head>
 <body>
-    <?php
-        include "action/connect.php";
 
-        //      ดึง    ทั้งหมด จาก  ตารางorders
-        $sql = "SELECT * FROM rooms";
-                //              db.   คำสั่ง
-        $result = mysqli_query($con, $sql);
-        //ทดสอบ
-        //var_dump($result);
-    ?>
+    <!-- Navigation Bar (เชื่อมโยง 5 หน้าหลัก) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.php" class="brand-logo">StayManager</a>
+            <ul class="nav-menu">
+                <li><a href="index.php" class="nav-link">รายชื่อเข้าพัก</a></li>
+                <li><a href="room.php" class="nav-link active">ห้องพัก</a></li>
+                <li><a href="manage_order.php" class="nav-link">จัดการรายการ</a></li>
+                <li><a href="report.php" class="nav-link">รายงาน</a></li>
+                <li><a href="add_order.php" class="nav-link btn-add">+ เพิ่มข้อมูล</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <table border=1>
-        <thead>
-            <th>รหัสรายการ</th>
-            <th>ชื่อผู้เข้าพัก</th>
-            <th>ชำรำเงิน</th>
-            <th>ประเภท</th>
+    <!-- Main Content Container -->
+    <main class="main-container">
 
-        </thead>
+        <header class="page-header">
+            <h1 class="page-title">ข้อมูลผู้เข้าพัก / รายละเอียดห้องพัก</h1>
+            <p class="page-subtitle">แสดงรายการห้องพักและสิ่งอำนวยความสะดวกทั้งหมด</p>
+        </header>
 
         <?php
-            foreach($result as $rooms){
-                ?>  
-                    <tr>
-                        <td><?=$rooms["room_id"] ?></td>
-                        <td><?=$rooms["somke"] ?></td>
-                        <td><?=$rooms["bathtub"] ?></td>
-                        <td><?=$rooms["price"] ?></td>
-                    </tr>
-                <?php
+            include "action/connect.php";
 
-            }
+            // ดึงทั้งหมด จากตาราง rooms
+            $sql = "SELECT * FROM rooms";
+            $result = mysqli_query($con, $sql);
         ?>
-    </table>    
-    <a href="index.php">กลับหน้าorders</a>
 
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>รหัสรายการ</th>
+                        <th>สูบบุหรี่</th>
+                        <th>อ่างอาบน้ำ</th>
+                        <th>ราคา</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                        foreach($result as $rooms){
+                            ?>  
+                                <tr>
+                                    <td><span class="room-badge">ห้อง <?= htmlspecialchars($rooms["room_id"]) ?></span></td>
+                                    <td><?= htmlspecialchars($rooms["somke"]) ?></td>
+                                    <td><?= htmlspecialchars($rooms["bathtub"]) ?></td>
+                                    <td class="price-text"><?= htmlspecialchars($rooms["price"]) ?> บาท</td>
+                                </tr>
+                            <?php
+                        }
+                    ?>
+                </tbody>
+            </table>
+        </div>
 
+        <div class="action-bar">
+            <a href="index.php" class="action-link">กลับหน้า orders</a>
+        </div>
 
+    </main>
 
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; <?= date("Y") ?> Sarayut. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="index.php">หน้าแรก</a>
+                <a href="room.php">ห้องพัก</a>
+                <a href="add_order.php">เพิ่มข้อมูล</a>
+                <a href="manage_order.php">แก้ไขข้อมูล</a>
+                <a href="report.php">รายงาน</a>
+            </div>
+        </div>
+    </footer>
 
 </body>
 </html>

@@ -1,25 +1,23 @@
-<?php
+<?php 
+$name_id = $_POST['name_id']; 
+$payment = $_POST['payment']; 
+$usage_type = $_POST['usage_type']; 
+$room_id = $_POST['room_id']; 
+$image = $_POST['image']; 
 
-$name = $_POST["name"];
-$payment = $_POST["payment"];
-$usage_type = $_POST["usage_type"];
-$room_id = $_POST["room_id"];
-$image = $_POST["image"];
+include 'connect.php'; // แก้ไข: ใส่เครื่องหมายคำพูดครอบชื่อไฟล์
 
- include "connect.php";
-        //       ดึง   ทั้งหมด จาก ตาราง orders
-        $sql = "INSERT INTO `orders`
-        ( `name`, `payment`, `usage_type`, `room_id`, `image`) VALUES 
-        ('$name','$payment','$usage_type','$room_id','$image')";
+// แก้ไข: ใส่เครื่องหมาย ' ครอบตัวแปรใน VALUES เพื่อให้ฐานข้อมูลอ่านค่าสตริงได้
+$sql = "INSERT INTO orders ( name_id , payment , usage_type , room_id , image ) 
+        VALUES ( '$name_id' , '$payment' , '$usage_type' , '$room_id' , '$image' )" ; 
 
-        //  echo $sql;
-        //                      db.  คำสั่ง
-        $result = mysqli_query($con, $sql);
-        if(!$result){
-            echo "Error";
-        }else{
-            header("location: ../index.php");
-            exit;
-        }
-        // ทดสอบตัวแปร
-        // var_dump($result);
+// db. คำสั่ง 
+$result = mysqli_query($con, $sql); 
+
+if(!$result){ 
+    echo "Error"; 
+}else{ 
+    header("location: ../index.php"); // แก้ไข: ใส่เครื่องหมายคำพูดครอบ URL
+    exit; 
+} 
+?>

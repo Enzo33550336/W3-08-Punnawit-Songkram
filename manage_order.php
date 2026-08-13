@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>จัดการข้อมูลการเข้าพัก - StayManager</title>
+    <title>จัดการข้อมูลการเข้าพัก - ระบบจัดการที่พัก</title>
     <!-- Google Fonts for clean minimalist typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,19 +11,18 @@
     
     <style>
         :root {
-            --bg-color: #f7f7f5;
-            --card-bg: #ffffff;
-            --text-primary: #1a1a1a;
-            --text-secondary: #666666;
-            --border-color: #e5e5e0;
-            --accent-color: #2b2b2b;
-            --hover-bg: #f0f0ed;
-            --badge-bg: #f0ede6;
-            --badge-text: #4a4a40;
-            --danger-color: #e5484d;
-            --danger-hover: #c92a2e;
-            --edit-color: #6e6e6e;
-            --edit-hover: #4a4a4a;
+            --bg-color: #0f1115;
+            --card-bg: #181b20;
+            --text-primary: #edeef0;
+            --text-secondary: #9aa0a6;
+            --border-color: #2b2f36;
+            --accent-color: #4a7fb5;
+            --accent-color-hover: #5f92c7;
+            --hover-bg: #20242a;
+            --badge-bg: #1e2c3d;
+            --badge-text: #7fb0e0;
+            --danger-color: #c25650;
+            --warning-color: #d99a44;
         }
 
         * {
@@ -111,7 +110,7 @@
         }
 
         .nav-link.btn-add:hover {
-            background-color: #000000;
+            background-color: var(--accent-color-hover);
             color: #ffffff;
         }
 
@@ -124,12 +123,9 @@
             flex: 1;
         }
 
-        /* --- Header Section --- */
+        /* --- Page Header --- */
         .page-header {
             margin-bottom: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
             padding-bottom: 1rem;
             border-bottom: 1px solid var(--border-color);
         }
@@ -147,13 +143,13 @@
             margin-top: 0.25rem;
         }
 
-        /* --- Table Styling --- */
+        /* --- Table Card Minimalist --- */
         .table-card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
         }
 
         table {
@@ -163,7 +159,7 @@
         }
 
         thead {
-            background-color: #fafafa;
+            background-color: #1c2025;
             border-bottom: 1px solid var(--border-color);
         }
 
@@ -174,6 +170,7 @@
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: var(--text-secondary);
+            border: none;
         }
 
         td {
@@ -193,10 +190,9 @@
         }
 
         tbody tr:hover {
-            background-color: #fcfcfb;
+            background-color: #1e2228;
         }
 
-        /* Cell Specifics */
         .order-id {
             font-family: monospace;
             font-size: 0.85rem;
@@ -214,61 +210,61 @@
             background-color: var(--badge-bg);
             color: var(--badge-text);
             border-radius: 4px;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             font-weight: 500;
         }
 
         .img-thumb {
-            width: 70px;
-            height: 50px;
+            width: 60px;
+            height: 45px;
             object-fit: cover;
             border-radius: 4px;
             border: 1px solid var(--border-color);
             display: block;
-            background-color: #f0f0f0;
+            background-color: #20242a;
         }
 
         /* --- Action Buttons --- */
+        .action-cell {
+            white-space: nowrap;
+        }
+
         .btn-action {
-            display: inline-flex;
-            align-items: center;
-            text-decoration: none;
+            display: inline-block;
             padding: 0.35rem 0.75rem;
-            border-radius: 5px;
             font-size: 0.8rem;
             font-weight: 500;
-            transition: all 0.2s ease;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.15s ease;
             margin-right: 0.25rem;
         }
 
         .btn-edit {
-            background-color: var(--hover-bg);
             color: var(--text-primary);
+            background-color: var(--hover-bg);
             border: 1px solid var(--border-color);
         }
 
         .btn-edit:hover {
-            background-color: #e5e5e0;
+            background-color: #2a2f37;
         }
 
         .btn-delete {
-            background-color: #fff0f0;
-            color: var(--danger-color);
-            border: 1px solid #fbcaca;
+            color: #ffffff;
+            background-color: var(--danger-color);
+            border: 1px solid var(--danger-color);
         }
 
         .btn-delete:hover {
-            background-color: var(--danger-color);
-            color: #ffffff;
-            border-color: var(--danger-color);
+            background-color: #a8433c;
         }
 
-        /* --- Quick Action Links Bar --- */
+        /* --- Action Bar Below Table --- */
         .action-bar {
             margin-top: 1.5rem;
             display: flex;
             gap: 0.75rem;
-            flex-wrap: wrap;
         }
 
         .action-link {
@@ -323,7 +319,7 @@
         }
 
         @media (max-width: 768px) {
-            .nav-container, .page-header, .footer-container {
+            .nav-container, .footer-container {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 1rem;
@@ -335,43 +331,42 @@
                 padding: 0.75rem 0.5rem;
             }
             .img-thumb {
-                width: 50px;
-                height: 40px;
+                width: 45px;
+                height: 35px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navigation Bar (เชื่อมโยง 5 หน้าหลัก) -->
+    <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.php" class="brand-logo">StayManager</a>
+            <a href="index.php" class="brand-logo">ระบบจัดการที่พัก</a>
             <ul class="nav-menu">
                 <li><a href="index.php" class="nav-link">รายชื่อเข้าพัก</a></li>
                 <li><a href="room.php" class="nav-link">ห้องพัก</a></li>
                 <li><a href="manage_order.php" class="nav-link active">จัดการรายการ</a></li>
-                
                 <li><a href="add_order.php" class="nav-link btn-add">+ เพิ่มข้อมูล</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Main Content -->
+    <!-- Main Content Container -->
     <main class="main-container">
-        
-        <?php
-        include "action/connect.php";
-        $sql = "SELECT * FROM orders";
-        $result = mysqli_query($con, $sql);
-        ?>
 
         <header class="page-header">
-            <div>
-                <h1 class="page-title">จัดการข้อมูลการเข้าพัก</h1>
-                <p class="page-subtitle">แก้ไขหรือลบรายการข้อมูลผู้เข้าพัก</p>
-            </div>
+            <h1 class="page-title">จัดการข้อมูลการเข้าพัก</h1>
+            <p class="page-subtitle">แก้ไขหรือลบรายการข้อมูลผู้เข้าพัก</p>
         </header>
+
+        <?php
+            include "action/connect.php";
+
+            // ดึงข้อมูลรายการสั่งซื้อทั้งหมด
+            $sql = "SELECT * FROM orders";
+            $result = mysqli_query($con, $sql);
+        ?>
 
         <div class="table-card">
             <table>
@@ -388,36 +383,46 @@
                 </thead>
                 <tbody>
                     <?php
-                    foreach($result as $order){
-                    ?>
-                    <tr>
-                        <td class="order-id">#<?= htmlspecialchars($order["orders_id"]) ?></td>
-                        <td class="guest-name"><?= htmlspecialchars($order["name"]) ?></td>
-                        <td><?= htmlspecialchars($order["payment"]) ?></td>
-                        <td><?= htmlspecialchars($order["usage_type"]) ?></td>
-                        <td><span class="room-badge">ห้อง <?= htmlspecialchars($order["room_id"]) ?></span></td>
-                        <td>
-                            <img 
-                                src="<?= htmlspecialchars($order["image"]) ?>"
-                                alt="ภาพสลิป/ผู้เข้าพัก"
-                                class="img-thumb"
-                            >
-                        </td>
-                        <td>
-                            <a href="edit_order.php?id=<?= $order["orders_id"] ?>" class="btn-action btn-edit">แก้ไข</a>
-                            <a href="action/delete_order.php?id=<?= $order["orders_id"] ?>" class="btn-action btn-delete" onclick="return confirm('คุณต้องการลบรายการนี้ใช่หรือไม่?')">ลบ</a>
-                        </td>
-                    </tr>
-                    <?php
-                    }
+                        if ($result && mysqli_num_rows($result) > 0) {
+                            foreach($result as $order){
+                                // ดักจับคีย์ไอดีและชื่ออัตโนมัติ ไม่ให้ขึ้น Undefined Warning
+                                $orderId = $order["orders_id"] ?? $order["order_id"] ?? $order["id"] ?? '';
+                                $name    = $order["name_id"] ?? $order["customer_name"] ?? '-';
+                                $payment = $order["payment"] ?? '-';
+                                $usage   = $order["usage_type"] ?? '-';
+                                $roomId  = $order["room_id"] ?? '-';
+                                $image   = $order["image"] ?? '';
+                                ?>  
+                                    <tr>
+                                        <td class="order-id">#<?= htmlspecialchars((string)$orderId) ?></td>
+                                        <td class="guest-name"><?= htmlspecialchars((string)$name) ?></td>
+                                        <td><?= htmlspecialchars((string)$payment) ?></td>
+                                        <td><?= htmlspecialchars((string)$usage) ?></td>
+                                        <td><span class="room-badge">ห้อง <?= htmlspecialchars((string)$roomId) ?></span></td>
+                                        <td>
+                                            <?php if(!empty($image)): ?>
+                                                <img src="<?= htmlspecialchars((string)$image) ?>" alt="รูปภาพ" class="img-thumb">
+                                            <?php else: ?>
+                                                -
+                                            <?php endif; ?>
+                                        </td>
+                                        <td class="action-cell">
+                                            <a href="edit_order.php?id=<?= urlencode((string)$orderId) ?>" class="btn-action btn-edit">แก้ไข</a>
+                                            <a href="action/delete_order.php?id=<?= urlencode((string)$orderId) ?>" class="btn-action btn-delete" onclick="return confirm('คุณต้องการลบรายการนี้ใช่หรือไม่?')">ลบ</a>
+                                        </td>
+                                    </tr>
+                                <?php
+                            }
+                        } else {
+                            echo '<tr><td colspan="7" style="text-align:center; color: var(--text-secondary);">ไม่พบข้อมูลรายการ</td></tr>';
+                        }
                     ?>
                 </tbody>
             </table>
         </div>
 
-        <!-- ปุ่มกดลิงก์เดิม -->
         <div class="action-bar">
-            <a href="add_order.php" class="action-link">เพิ่ม</a>
+            <a href="add_order.php" class="action-link">+ เพิ่มข้อมูล</a>
             <a href="index.php" class="action-link">กลับหน้า index</a>
         </div>
 
@@ -426,13 +431,12 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-container">
-            <p>&copy; <?= date("Y") ?> Sarayut. All rights reserved.</p>
+            <p>&copy; <?= date("Y") ?> Punnawit. All rights reserved.</p>
             <div class="footer-links">
                 <a href="index.php">หน้าแรก</a>
                 <a href="room.php">ห้องพัก</a>
                 <a href="add_order.php">เพิ่มข้อมูล</a>
                 <a href="manage_order.php">แก้ไขข้อมูล</a>
-             
             </div>
         </div>
     </footer>

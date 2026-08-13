@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ข้อมูลห้องพัก - StayManager</title>
+    <title>ข้อมูลห้องพัก - ระบบจัดการที่พัก</title>
     <!-- Google Fonts for clean minimalist typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,15 +11,16 @@
     
     <style>
         :root {
-            --bg-color: #f7f7f5;
-            --card-bg: #ffffff;
-            --text-primary: #1a1a1a;
-            --text-secondary: #666666;
-            --border-color: #e5e5e0;
-            --accent-color: #2b2b2b;
-            --hover-bg: #f0f0ed;
-            --badge-bg: #f0ede6;
-            --badge-text: #4a4a40;
+            --bg-color: #0f1115;
+            --card-bg: #181b20;
+            --text-primary: #edeef0;
+            --text-secondary: #9aa0a6;
+            --border-color: #2b2f36;
+            --accent-color: #4a7fb5;
+            --accent-color-hover: #5f92c7;
+            --hover-bg: #20242a;
+            --badge-bg: #1e2c3d;
+            --badge-text: #7fb0e0;
         }
 
         * {
@@ -107,7 +108,7 @@
         }
 
         .nav-link.btn-add:hover {
-            background-color: #000000;
+            background-color: var(--accent-color-hover);
             color: #ffffff;
         }
 
@@ -144,9 +145,9 @@
         .table-card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
         }
 
         table {
@@ -156,7 +157,7 @@
         }
 
         thead {
-            background-color: #fafafa;
+            background-color: #1c2025;
             border-bottom: 1px solid var(--border-color);
         }
 
@@ -187,7 +188,7 @@
         }
 
         tbody tr:hover {
-            background-color: #fcfcfb;
+            background-color: #1e2228;
         }
 
         .room-badge {
@@ -278,15 +279,14 @@
 </head>
 <body>
 
-    <!-- Navigation Bar (เชื่อมโยง 5 หน้าหลัก) -->
+    <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.php" class="brand-logo">StayManager</a>
+            <a href="index.php" class="brand-logo">ระบบจัดการที่พัก</a>
             <ul class="nav-menu">
                 <li><a href="index.php" class="nav-link">รายชื่อเข้าพัก</a></li>
                 <li><a href="room.php" class="nav-link active">ห้องพัก</a></li>
                 <li><a href="manage_order.php" class="nav-link">จัดการรายการ</a></li>
-                
                 <li><a href="add_order.php" class="nav-link btn-add">+ เพิ่มข้อมูล</a></li>
             </ul>
         </div>
@@ -320,15 +320,22 @@
                 </thead>
                 <tbody>
                     <?php
-                        foreach($result as $rooms){
-                            ?>  
-                                <tr>
-                                    <td><span class="room-badge">ห้อง <?= htmlspecialchars($rooms["room_id"]) ?></span></td>
-                                    <td><?= htmlspecialchars($rooms["somke"]) ?></td>
-                                    <td><?= htmlspecialchars($rooms["bathtub"]) ?></td>
-                                    <td class="price-text"><?= htmlspecialchars($rooms["price"]) ?> บาท</td>
-                                </tr>
-                            <?php
+                        if ($result && mysqli_num_rows($result) > 0) {
+                            foreach($result as $rooms){
+                                // ดักจับชื่อคอลัมน์ให้อัตโนมัติ ป้องกัน Error Undefined Key
+                                $roomId  = $rooms["room_id"] ?? '';
+                                $smoke   = $rooms["smoke"] ?? $rooms["somke"] ?? $rooms["smoking"] ?? '-';
+                                $bathtub = $rooms["bathtub"] ?? '-';
+                                $price   = $rooms["price"] ?? '0';
+                                ?>  
+                                    <tr>
+                                        <td><span class="room-badge">ห้อง <?= htmlspecialchars((string)$roomId) ?></span></td>
+                                        <td><?= htmlspecialchars((string)$smoke) ?></td>
+                                        <td><?= htmlspecialchars((string)$bathtub) ?></td>
+                                        <td class="price-text"><?= htmlspecialchars((string)$price) ?> บาท</td>
+                                    </tr>
+                                <?php
+                            }
                         }
                     ?>
                 </tbody>
@@ -344,13 +351,12 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-container">
-            <p>&copy; <?= date("Y") ?> Sarayut. All rights reserved.</p>
+            <p>&copy; <?= date("Y") ?> Punnawit. All rights reserved.</p>
             <div class="footer-links">
                 <a href="index.php">หน้าแรก</a>
                 <a href="room.php">ห้องพัก</a>
                 <a href="add_order.php">เพิ่มข้อมูล</a>
                 <a href="manage_order.php">แก้ไขข้อมูล</a>
-              
             </div>
         </div>
     </footer>

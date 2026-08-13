@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เพิ่มข้อมูลการเข้าพัก - StayManager</title>
+    <title>เพิ่มข้อมูลการเข้าพัก - ระบบจัดการที่พัก</title>
     <!-- Google Fonts for clean minimalist typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,14 +11,15 @@
     
     <style>
         :root {
-            --bg-color: #f7f7f5;
-            --card-bg: #ffffff;
-            --text-primary: #1a1a1a;
-            --text-secondary: #666666;
-            --border-color: #e5e5e0;
-            --accent-color: #2b2b2b;
-            --hover-bg: #f0f0ed;
-            --input-bg: #fafafa;
+            --bg-color: #0f1115;
+            --card-bg: #181b20;
+            --text-primary: #edeef0;
+            --text-secondary: #9aa0a6;
+            --border-color: #2b2f36;
+            --accent-color: #4a7fb5;
+            --accent-color-hover: #5f92c7;
+            --hover-bg: #20242a;
+            --input-bg: #1c2025;
         }
 
         * {
@@ -106,7 +107,7 @@
         }
 
         .nav-link.btn-add:hover {
-            background-color: #000000;
+            background-color: var(--accent-color-hover);
             color: #ffffff;
         }
 
@@ -123,9 +124,9 @@
         .form-card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 2rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
         }
 
         .form-header {
@@ -175,9 +176,9 @@
 
         input[type="text"]:focus,
         select:focus {
-            background-color: #ffffff;
-            border-color: var(--text-primary);
-            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+            background-color: #22262c;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(74, 127, 181, 0.25);
         }
 
         button {
@@ -196,7 +197,7 @@
         }
 
         button:hover {
-            background-color: #000000;
+            background-color: var(--accent-color-hover);
         }
 
         button:active {
@@ -272,7 +273,7 @@
     <!-- Navigation Bar (เชื่อมโยง 5 หน้าหลัก) -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.php" class="brand-logo">StayManager</a>
+            <a href="index.php" class="brand-logo">ระบบจัดการที่พัก</a>
             <ul class="nav-menu">
                 <li><a href="index.php" class="nav-link">รายชื่อเข้าพัก</a></li>
                 <li><a href="room.php" class="nav-link">ห้องพัก</a></li>
@@ -294,8 +295,8 @@
 
             <form action="action/insert_order.php" method="post">
                 <div class="form-group">
-                    <label for="name">ชื่อผู้เข้าพัก</label>
-                    <input type="text" id="name" name="name"><br>
+                    <label for="name_id">ชื่อผู้เข้าพัก</label>
+                    <input type="text" id="name_id" name="name_id"><br>
                 </div>
 
                 <div class="form-group">
@@ -348,7 +349,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-container">
-            <p>&copy; <?= date("Y") ?> Sarayut. All rights reserved.</p>
+            <p>&copy; <?= date("Y") ?> Punnawit. All rights reserved.</p>
             <div class="footer-links">
                 <a href="index.php">หน้าแรก</a>
                 <a href="room.php">ห้องพัก</a>
@@ -359,5 +360,5 @@
         </div>
     </footer>
 
-</body>
+</body> 
 </html>
